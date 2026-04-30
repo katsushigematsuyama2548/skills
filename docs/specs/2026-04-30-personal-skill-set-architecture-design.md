@@ -7,6 +7,7 @@
 ### 改訂履歴
 - 2026-04-30：初版
 - 2026-05-01：使用ログ駆動の gc 設計（5.5）、サブエージェント全体戦略（11.5）追加
+- 2026-05-01：並列実行戦略（11.5.8）追加、Sectioning/Voting パターン明記
 
 ---
 
@@ -645,20 +646,20 @@ superpowers のサブエージェントパターンを参考に、14 スキル�
 
 | スキル | 実行場所 | 理由 | 推奨モデル |
 |---|---|---|---|
-| `system-design` | メイン | ユーザーとの濃密対話 | sonnet/opus |
+| `system-design` | メイン（heavy 時はサブ並列）| ユーザーとの濃密対話 + 視点別並列検討 | sonnet/opus |
 | `brainstorming` | メイン | ユーザーとの濃密対話 | sonnet |
 | `writing-plans` | メイン（大型のみサブ） | 通常は対話、大型は独立 context | sonnet |
 | `test-driven-development` | サブ（per task） | 独立 context・タスク隔離 | haiku |
-| `systematic-debugging` | サブ（並列仮説） | A/B/C を並列で潰せる | sonnet |
+| `systematic-debugging` | **サブ並列（仮説別）** | A/B/C を並列検証で時間短縮 | sonnet |
 | `verification-before-completion` | メイン | コマンド実行・出力確認は軽い | sonnet |
 | `subagent-driven-development` | メイン+サブ | 自身がコントローラー | mixed |
-| `code-review` | **サブ（必須）** | 独立した目（GateGuard +2.25） | opus |
+| `code-review` | **サブ並列（4 観点）** | 独立した目（GateGuard +2.25）+ 多角的視点 | opus |
 | `retro` | メイン | 即時・対話的 | sonnet |
 | `caveman` | メイン | 圧縮処理だけ | sonnet/haiku |
 | `writing-skills` | メイン | 対話的にスキル設計 | sonnet/opus |
 | `gc` | サブ | usage.jsonl 解析が重い | haiku |
 | `wire-context` | サブ | 全 ADR/knowledge スキャンが重い | sonnet |
-| `investigate-context` | **サブ（必須）** | 主 context を汚さず curated 結果のみ返す | haiku |
+| `investigate-context` | **サブ（必須）** ※heavy は並列 | 主 context を汚さず curated 結果のみ返す | haiku |
 
 ### 11.5.3 最重要原則：`investigate-context` は必ずサブエージェント
 
@@ -722,12 +723,18 @@ opus   : code-review / system-design / writing-skills
 │ パターン 3：オーケストレーター + サブ群              │
 │   subagent-driven-development                     │
 │   test-driven-development（per タスクサブ）        │
-│   → メインがコントローラー、サブが実行              │
+│   → メインがコントローラー、サブが実行（逐次）      │
 ├───────────────────────────────────────────────────┤
 │ パターン 4：独立サブで実行                          │
-│   code-review / gc / wire-context /                │
-│   systematic-debugging（並列）                     │
-│   → 重い・独立性必要・サブで完結                   │
+│   gc / wire-context                               │
+│   → 重い・独立性必要・サブで完結（単独）           │
+├───────────────────────────────────────────────────┤
+│ パターン 5：並列分解 + 統合（Parallelization）      │
+│   code-review / systematic-debugging /            │
+│   investigate-context (heavy) /                   │
+│   system-design (PRD heavy phase)                 │
+│   → 観点・仮説・ソースを独立サブで並列実行          │
+│     主が結果を統合（map-reduce）                   │
 └───────────────────────────────────────────────────┘
 ```
 
@@ -743,15 +750,136 @@ description: |
   TRIGGER when: 他スキルが context を必要とした時
   SKIP: ユーザーへの直接応答に使わない
 model: haiku
-execution: subagent  # 必ずサブで実行
+execution: subagent          # 必ずサブで実行
+parallelization: sectioning  # heavy mode 時にソース別並列
 ---
 ```
 
-`execution` フィールド：
+#### `execution` フィールド
 - `main` : メインのみ
 - `subagent` : サブのみ
 - `orchestrator` : メインがコントローラー、内部でサブを束ねる
 - `flexible` : スキル内のロジックで判断
+
+#### `parallelization` フィールド
+- `none` : 並列しない（デフォルト）
+- `sectioning` : 独立サブタスクを並列実行→統合
+- `voting` : 同タスクを複数回実行→合意形成
+
+---
+
+## 11.5.8 並列実行戦略（Parallelization）
+
+### Sectioning：独立タスクを並列分解
+
+各サブエージェントが **異なる観点・スコープ** を担当し、結果を主が統合。
+
+#### `code-review` での適用例
+
+```
+変更ファイル + 規約コンテキストを準備
+        ↓
+4 つの並列サブエージェントにディスパッチ:
+  ┌─────────────────────────────────────────┐
+  │ Sub A: 規約準拠レビュー (model: opus)    │
+  │ Sub B: バグ・データ損失リスク (opus)     │
+  │ Sub C: 冗長・簡素化機会 (sonnet)         │
+  │ Sub D: アーキテクチャ・大局視点 (opus)   │
+  └─────────────────────────────────────────┘
+        ↓ 各サブが独立 context で分析
+        ↓ 主に結果を返す
+主：4 結果を統合し、Critical/Important/Minor で分類してレポート
+```
+
+#### `systematic-debugging` での適用例
+
+```
+バグ症状を確認 → 仮説 A / 仮説 B / 仮説 C を立てる
+        ↓
+3 つの並列サブエージェントにディスパッチ:
+  Sub A: 仮説 A の検証コード作成→実行
+  Sub B: 仮説 B の検証コード作成→実行
+  Sub C: 仮説 C の検証コード作成→実行
+        ↓
+主：「どの仮説が正解か」を判定し、修正 plan を作る
+```
+
+#### `investigate-context` (heavy mode) での適用例
+
+```
+heavy depth が指定された
+        ↓
+4 つの並列サブエージェントにディスパッチ:
+  Sub A: CLAUDE.md / CONTEXT.md を読んで関連抽出
+  Sub B: .claude/knowledge/ から semantic に絞って読む
+  Sub C: docs/adr/ から関連 ADR を絞って読む
+  Sub D: memory/ から関連メモを抽出
+        ↓
+主（呼び出し元スキル）：4 結果を統合し curated context を返す
+```
+
+#### `system-design` (PRD heavy phase) での適用例
+
+```
+プロジェクト全体構想の発散フェーズ
+        ↓
+4 つの視点で独立検討:
+  Sub A: technical 視点（アーキテクチャ・スタック）
+  Sub B: business 視点（収益性・ステークホルダー）
+  Sub C: UX 視点（ユーザー体験・導線）
+  Sub D: ops 視点（運用・モニタリング・保守）
+        ↓
+主：4 視点の差分・矛盾・補完関係を整理し PRD に統合
+```
+
+### Voting：同タスクを複数実行→合意形成
+
+重要な判断（アーキテクチャ選定など）で確度を上げる時に使う。
+
+```
+重要設計判断（例：DB に Postgres vs MongoDB）
+        ↓
+3 つの並列サブエージェントに同タスクをディスパッチ:
+  Sub A: 評価依頼（model: opus）
+  Sub B: 評価依頼（model: opus、context 追加）
+  Sub C: 評価依頼（model: sonnet）
+        ↓
+主：3 結果が一致するか確認
+  - 全員一致 → 合意・決定
+  - 不一致 → 違いを比較してユーザーに提示
+```
+
+→ Voting は **system-design / brainstorming の重要判断時** にオプション利用。標準動作ではない。
+
+### サブへの分割粒度の原則
+
+| 粒度 | 適している | 避けるべき |
+|---|---|---|
+| 観点別（Sectioning） | code-review の 4 軸 | 仕事が密結合な場合 |
+| 仮説別（Sectioning） | debugging の 3 仮説 | 仮説間に強い依存 |
+| ソース別（Sectioning） | investigate-context の各ソース | ソース横断推論が必要 |
+| モデル別（Voting） | 重要判断 | 通常の処理（コスト高） |
+
+### 統合（Reduce）の責任
+
+- **統合は呼び出し元スキル（メイン or オーケストレーター）が担当**
+- サブエージェント同士は通信しない（superpowers の星型トポロジー踏襲）
+- サブの出力フォーマットは事前に標準化しておく（13.2 未確定事項で言及済み）
+
+### 並列のオーバーヘッド注意点
+
+```
+❌ 並列化を乱用しない
+   - 単純なタスクで並列化すると分割・統合のコストが上回る
+   - サブエージェント呼出にトークンコストが乗る
+   - 並列実行はモデル推論の同時実行で課金
+
+✅ 並列化が報われる条件
+   - 各サブの仕事が 30 秒以上かかる重さ
+   - 結果が独立している（依存ない）
+   - 観点・仮説・ソースが明確に分割可能
+   - 主の context を汚したくない（heavy 処理）
+```
 
 ---
 
