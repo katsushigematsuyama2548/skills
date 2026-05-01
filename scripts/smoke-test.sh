@@ -19,6 +19,7 @@ required_dirs=(
     "$REPO_DIR/.claude/skills/retro"
     "$REPO_DIR/.claude/skills/wire-context"
     "$REPO_DIR/.claude/skills/gc"
+    "$REPO_DIR/.claude/skills/caveman"
     "$REPO_DIR/.claude/hooks"
     "$REPO_DIR/scripts"
     "$REPO_DIR/templates"
@@ -96,6 +97,7 @@ required_skills = [
     "retro",
     "wire-context",
     "gc",
+    "caveman",
 ]
 for required in required_skills:
     assert required in rules["skills"], f"{required} not in skills"
@@ -315,6 +317,7 @@ check_skill "subagent-driven-development" "HARD-GATE" "Agent Delegation" "checkp
 check_skill "retro" "HARD-GATE" "writing-skills" "ADR" "言い訳"
 check_skill "wire-context" "HARD-GATE" "sectioning" "ADR" "activation-rules" "言い訳"
 check_skill "gc" "HARD-GATE" "usage.jsonl" "PR" "陳腐" "言い訳"
+check_skill "caveman" "HARD-GATE" "技術" "言い訳"
 
 PRE_HOOK="$REPO_DIR/.claude/hooks/pre-tool-use.sh"
 POST_HOOK="$REPO_DIR/.claude/hooks/post-tool-use.sh"

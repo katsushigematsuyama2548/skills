@@ -8,7 +8,7 @@
 .claude/settings.json
 
 # mattpocock symlinks under .claude/skills/ (env-specific)
-.claude/skills/caveman
+# Note: `caveman` was previously a mattpocock symlink but is now our own implementation.
 .claude/skills/diagnose
 .claude/skills/grill-me
 .claude/skills/grill-with-docs

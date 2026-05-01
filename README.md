@@ -32,6 +32,7 @@ bash scripts/install.sh
 | `retro` | 気づいた瞬間に呼ぶ即時改善スキル |
 | `wire-context` | リンク整合性監査・修復（4 軸 sectioning） |
 | `gc` | usage.jsonl ベースの陳腐化検出、削除提案 PR |
+| `caveman` | 圧縮通信モード（filler / 丁寧語を削る、technical accuracy 保持） |
 
 ## Templates
 
@@ -49,4 +50,4 @@ bash scripts/install.sh
 - ✅ Phase 1：基盤 + 7 スキル（writing-skills / investigate-context / system-design / brainstorming / writing-plans / TDD / verification）+ templates + 自動活性化インフラ
 - ✅ Phase 2：品質 3 スキル（code-review / systematic-debugging / subagent-driven-development）
 - ✅ Phase 3：進化 3 スキル（retro / wire-context / gc）+ usage.jsonl hooks (PreToolUse / PostToolUse)
-- ⬜ Phase 4: 仕上げ（caveman / チューニング）
+- ✅ Phase 4：仕上げ（caveman + priority レベル正式化 + references/ 規約）— 14 スキル全実装完了
