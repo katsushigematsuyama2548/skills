@@ -1,0 +1,22 @@
+# Local-only environment (not tracked)
+
+# mattpocock skills source (external)
+.agents/
+
+# Local Claude Code config (env-specific)
+.claude/automatic-code-review/
+.claude/settings.json
+
+# mattpocock symlinks under .claude/skills/ (env-specific)
+.claude/skills/caveman
+.claude/skills/diagnose
+.claude/skills/grill-me
+.claude/skills/grill-with-docs
+.claude/skills/improve-codebase-architecture
+.claude/skills/setup-matt-pocock-skills
+.claude/skills/tdd
+.claude/skills/to-issues
+.claude/skills/to-prd
+.claude/skills/triage
+.claude/skills/write-a-skill
+.claude/skills/zoom-out

@@ -8,6 +8,7 @@
 - 2026-04-30：初版
 - 2026-05-01：使用ログ駆動の gc 設計（5.5）、サブエージェント全体戦略（11.5）追加
 - 2026-05-01：並列実行戦略（11.5.8）追加、Sectioning/Voting パターン明記
+- 2026-05-01：リポジトリ構造を `.claude/` 配下集約に修正（Section 9）
 
 ---
 
@@ -515,28 +516,32 @@ gc が読み込んで陳腐化検出
 ~/Documents/dev/skills/             # Git 管理する開発リポ
 ├── CLAUDE.md                       # スキル開発時の規約
 ├── README.md                       # スキル一覧
+├── .gitignore                      # 環境固有ファイル除外
 │
-├── skills/                         # 14 スキル本体（→ ~/.claude/skills/ へ symlink）
-│   ├── system-design/SKILL.md
-│   ├── brainstorming/SKILL.md
-│   ├── writing-plans/SKILL.md
-│   ├── test-driven-development/SKILL.md
-│   ├── systematic-debugging/SKILL.md
-│   ├── verification-before-completion/SKILL.md
-│   ├── subagent-driven-development/SKILL.md
-│   ├── code-review/SKILL.md
-│   ├── retro/SKILL.md
-│   ├── caveman/SKILL.md
-│   ├── writing-skills/SKILL.md
-│   ├── gc/SKILL.md
-│   ├── wire-context/SKILL.md
-│   └── investigate-context/SKILL.md
-│
-├── hooks/                          # フック実体（→ ~/.claude/hooks/ へ symlink）
-│   ├── session-start.sh
-│   └── user-prompt-submit.sh
-│
-├── activation-rules.json           # （→ ~/.claude/ へ symlink）
+├── .claude/                        # ★ ~/.claude/ にミラーされる全部
+│   │                               #   install.sh が .claude/* → ~/.claude/* を symlink
+│   │
+│   ├── skills/                     # 14 スキル本体
+│   │   ├── system-design/SKILL.md
+│   │   ├── brainstorming/SKILL.md
+│   │   ├── writing-plans/SKILL.md
+│   │   ├── test-driven-development/SKILL.md
+│   │   ├── systematic-debugging/SKILL.md
+│   │   ├── verification-before-completion/SKILL.md
+│   │   ├── subagent-driven-development/SKILL.md
+│   │   ├── code-review/SKILL.md
+│   │   ├── retro/SKILL.md
+│   │   ├── caveman/SKILL.md
+│   │   ├── writing-skills/SKILL.md
+│   │   ├── gc/SKILL.md
+│   │   ├── wire-context/SKILL.md
+│   │   └── investigate-context/SKILL.md
+│   │
+│   ├── hooks/                      # フック実体
+│   │   ├── session-start.sh
+│   │   └── user-prompt-submit.sh
+│   │
+│   └── activation-rules.json
 │
 ├── templates/                      # 他 PJ に展開する雛形
 │   ├── CLAUDE.md.template
@@ -546,13 +551,22 @@ gc が読み込んで陳腐化検出
 │
 ├── docs/
 │   ├── adr/                        # このリポ自体の設計 ADR
-│   └── specs/
-│       └── 2026-04-30-personal-skill-set-architecture-design.md  ← 本ドキュメント
+│   ├── plans/                      # 実装プラン
+│   └── specs/                      # 設計 spec
 │
 └── scripts/
-    ├── install.sh                  # symlink + フック登録
+    ├── install.sh                  # .claude/* → ~/.claude/* を symlink + フック登録
     └── init-project.sh             # 新規 PJ に templates/ を展開
 ```
+
+### リポ構造の設計意図（2026-05-01 改訂）
+
+`.claude/` 配下に「~/.claude/ にインストールされる全コンテンツ」を集約する。
+これにより：
+- repo の `.claude/` と installed `~/.claude/` の構造が**一対一でミラー**する
+- `install.sh` のロジックが単純（`.claude/*` をループして symlink するだけ）
+- repo メタデータ（README / CLAUDE.md / docs / scripts）と install 対象が物理的に分離
+- 既存の `.claude/skills/` にあった mattpocock symlink 群とも自然に共存（`.gitignore` で個別除外）
 
 ---
 

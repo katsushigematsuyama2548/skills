@@ -1,0 +1,36 @@
+# Personal Claude Code Skills
+
+個人カスタム Claude Code スキルセット。
+~/.claude/skills/ にシンボリックリンクされ、全プロジェクトで使われる。
+
+## Installation
+
+```bash
+bash scripts/install.sh
+```
+
+## 設計ドキュメント
+
+- [docs/specs/2026-04-30-personal-skill-set-architecture-design.md](./docs/specs/2026-04-30-personal-skill-set-architecture-design.md) — 全体アーキテクチャ
+- [docs/specs/2026-05-01-phase1-strengths-to-preserve.md](./docs/specs/2026-05-01-phase1-strengths-to-preserve.md) — 既存スキル強み調査
+- [docs/plans/2026-05-01-phase1-bootstrap.md](./docs/plans/2026-05-01-phase1-bootstrap.md) — Phase 1 Bootstrap 実装プラン
+
+## スキル一覧（Phase 1 Bootstrap 時点）
+
+| スキル | 用途 |
+|---|---|
+| `writing-skills` | 他スキルの作成・改善（メタスキル） |
+| `investigate-context` | 他スキルから呼ばれる context 収集ユーティリティ |
+
+## 自動活性化
+
+- SessionStart hook: スキル一覧 + 直近 ADR を ambient 注入
+- UserPromptSubmit hook: activation-rules.json でプロンプトをマッチして注入
+
+## Phase 計画
+
+- ✅ Phase 1 Bootstrap：基盤 + writing-skills + investigate-context + 自動活性化インフラ
+- 🟡 Phase 1 Skills：system-design / brainstorming / writing-plans / TDD / verification
+- ⬜ Phase 2: 品質スキル（code-review / debugging / subagent-driven-development）
+- ⬜ Phase 3: 進化メカニズム（retro / wire-context / gc）
+- ⬜ Phase 4: 仕上げ（caveman / チューニング）
