@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Claude Code（マシンローカル設定 / 自動レビュー成果物は共有しない）
+.claude/settings.json
+.claude/settings.local.json
+.claude/automatic-code-review/
+
+# Node（必要に応じて残す / 不要なら削除）
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# PJ 言語に応じて以下を追記:
+#   Python   : __pycache__/, *.pyc, .venv/, dist/, build/
+#   Go       : bin/, vendor/
+#   Rust     : target/
+#   Java     : target/, *.class
