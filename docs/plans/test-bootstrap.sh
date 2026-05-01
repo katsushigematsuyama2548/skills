@@ -4,10 +4,10 @@ set -e
 REPO_DIR="/Users/katusigematuyama/Documents/dev/skills"
 
 required_dirs=(
-    "$REPO_DIR/skills"
-    "$REPO_DIR/skills/writing-skills"
-    "$REPO_DIR/skills/investigate-context"
-    "$REPO_DIR/hooks"
+    "$REPO_DIR/.claude/skills"
+    "$REPO_DIR/.claude/skills/writing-skills"
+    "$REPO_DIR/.claude/skills/investigate-context"
+    "$REPO_DIR/.claude/hooks"
     "$REPO_DIR/scripts"
 )
 

@@ -12,31 +12,36 @@
 
 ## File Structure
 
+> **2026-05-01 改訂**: `.claude/` 配下集約構造に変更（spec Section 9 参照）
+
 ```
 ~/Documents/dev/skills/
 ├── CLAUDE.md                       # UPDATE: スキル開発規約を追記
 ├── README.md                       # CREATE
-├── activation-rules.json           # CREATE: 最小版（writing-skills + investigate-context のみ）
+├── .gitignore                      # CREATE: 環境固有ファイル除外
 ├── scripts/
-│   └── install.sh                  # CREATE
-├── skills/
-│   ├── writing-skills/
-│   │   └── SKILL.md                # CREATE
-│   └── investigate-context/
-│       └── SKILL.md                # CREATE
-└── hooks/
-    ├── session-start.sh            # CREATE
-    └── user-prompt-submit.sh       # CREATE
+│   └── install.sh                  # CREATE: .claude/* → ~/.claude/* symlink
+└── .claude/                        # ★ ~/.claude/ にミラーされる全部
+    ├── activation-rules.json       # CREATE
+    ├── skills/
+    │   ├── writing-skills/
+    │   │   └── SKILL.md            # CREATE
+    │   └── investigate-context/
+    │       └── SKILL.md            # CREATE
+    └── hooks/
+        ├── session-start.sh        # CREATE
+        └── user-prompt-submit.sh   # CREATE
 ```
 
 **責任分担**：
 - `CLAUDE.md` = このリポでスキル開発する時の規約（CSO / Token 上限 / Iron Law 等）
-- `activation-rules.json` = キーワード/正規表現で skill を発火させる
-- `hooks/session-start.sh` = SessionStart 時に skill 一覧 + ADR 直近を ambient 注入
-- `hooks/user-prompt-submit.sh` = プロンプト毎に activation-rules.json でマッチして注入
-- `scripts/install.sh` = symlink 作成 + ~/.claude/settings.json への hook 登録
-- `skills/writing-skills/SKILL.md` = 他スキルの書き方を定義するメタスキル
-- `skills/investigate-context/SKILL.md` = 他スキルから呼ばれる context 収集ユーティリティ
+- `.gitignore` = `.agents/` および `.claude/` 配下の env 固有ファイルを除外
+- `.claude/activation-rules.json` = キーワード/正規表現で skill を発火させる
+- `.claude/hooks/session-start.sh` = SessionStart 時に skill 一覧 + ADR 直近を ambient 注入
+- `.claude/hooks/user-prompt-submit.sh` = プロンプト毎に activation-rules.json でマッチして注入
+- `scripts/install.sh` = `.claude/*` → `~/.claude/*` を symlink + ~/.claude/settings.json への hook 登録
+- `.claude/skills/writing-skills/SKILL.md` = 他スキルの書き方を定義するメタスキル
+- `.claude/skills/investigate-context/SKILL.md` = 他スキルから呼ばれる context 収集ユーティリティ
 
 ---
 
