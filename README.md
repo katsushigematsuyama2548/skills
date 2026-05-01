@@ -15,12 +15,21 @@ bash scripts/install.sh
 - [docs/specs/2026-05-01-phase1-strengths-to-preserve.md](./docs/specs/2026-05-01-phase1-strengths-to-preserve.md) — 既存スキル強み調査
 - [docs/plans/2026-05-01-phase1-bootstrap.md](./docs/plans/2026-05-01-phase1-bootstrap.md) — Phase 1 Bootstrap 実装プラン
 
-## スキル一覧（Phase 1 Bootstrap 時点）
+## スキル一覧
 
 | スキル | 用途 |
 |---|---|
 | `writing-skills` | 他スキルの作成・改善（メタスキル） |
 | `investigate-context` | 他スキルから呼ばれる context 収集ユーティリティ |
+| `system-design` | PRD レベル（プロジェクト立ち上げ・大規模アーキテクチャ）の対話設計 |
+| `brainstorming` | 機能レベル（1〜数機能）の対話設計、9 ステップ + grill-me 7 軸 |
+| `writing-plans` | spec doc → 実装計画。No Placeholders + Bite-Sized step |
+| `test-driven-development` | RED-GREEN-REFACTOR Iron Law、Vertical slices |
+| `verification-before-completion` | 完了 claim 前の Gate Function 5 ステップ強制 |
+
+## Templates
+
+新規プロジェクト雛形（`templates/`）を `bash scripts/init-project.sh <pj-path>` で展開。
 
 ## 自動活性化
 
@@ -30,7 +39,7 @@ bash scripts/install.sh
 ## Phase 計画
 
 - ✅ Phase 1 Bootstrap：基盤 + writing-skills + investigate-context + 自動活性化インフラ
-- 🟡 Phase 1 Skills：system-design / brainstorming / writing-plans / TDD / verification
+- ✅ Phase 1 Skills：system-design / brainstorming / writing-plans / TDD / verification + templates
 - ⬜ Phase 2: 品質スキル（code-review / debugging / subagent-driven-development）
 - ⬜ Phase 3: 進化メカニズム（retro / wire-context / gc）
 - ⬜ Phase 4: 仕上げ（caveman / チューニング）

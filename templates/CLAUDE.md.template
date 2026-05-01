@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+## プロジェクト
+<!-- TODO: プロジェクト名と目的を 1-2 行で書く -->
+<!-- 例: FlashGuard - 火災予兆を検知してアラート通知するモバイルアプリ -->
+<!-- スタック: <主要技術> -->
+
+## 絶対ルール
+<!-- TODO: PJ 立ち上げ時に追記。最大 5-10 個。それ以上は .claude/knowledge/conventions.md へ -->
+1.
+2.
+
+## 知識参照（読むとき）
+- 用語 → CONTEXT.md
+- 決定 → docs/adr/
+- 詳細 → .claude/knowledge/
+- スキル記憶 → .claude/memory/
+
+## 知識記載（書くとき）
+- 専門用語が出てきた → CONTEXT.md に追記
+- 決定をした → docs/adr/NNNN-slug.md（ADR 規約 3 条件すべて満たす場合のみ：Hard to reverse / Surprising without context / Real trade-off）
+- 同じパターンを 2 回以上書いた → .claude/knowledge/patterns.md
+- 規約として定着しそう → .claude/knowledge/conventions.md
+- ビジネス制約に気づいた → .claude/knowledge/business-rules.md
+- 同じ手順を 2 回以上実行した → .claude/runbooks/<task>.md
+- 整理しきれない気付き → .claude/memory/insights.md
+
+## 開発フロー
+新機能: brainstorming → writing-plans → TDD → verification
+バグ: systematic-debugging → TDD → verification

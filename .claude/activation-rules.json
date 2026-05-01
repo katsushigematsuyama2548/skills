@@ -29,6 +29,98 @@
         ],
         "intentPatterns": []
       }
+    },
+    "system-design": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "新規プロジェクト",
+          "プロジェクト立ち上げ",
+          "アーキテクチャを決め",
+          "PRD",
+          "システム全体を設計",
+          "system design",
+          "architecture decision"
+        ],
+        "intentPatterns": [
+          "(新規|新しい).*?プロジェクト.*?(立ち上げ|始め|設計)",
+          "アーキテクチャ.*?(決|設計|考え)"
+        ]
+      }
+    },
+    "brainstorming": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "新機能",
+          "機能を追加",
+          "機能どう設計",
+          "アイデア練",
+          "ブレスト",
+          "brainstorm",
+          "設計をブレスト"
+        ],
+        "intentPatterns": [
+          "(新しい|新規).*?機能.*?(追加|作|考え|設計)",
+          "(この|機能|アイデア).*?(どう設計|練|ブレスト)"
+        ]
+      }
+    },
+    "writing-plans": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "プランを書",
+          "実装計画",
+          "次のステップ",
+          "spec から",
+          "writing plan",
+          "implementation plan"
+        ],
+        "intentPatterns": [
+          "(spec|仕様).*?(から|を).*?(プラン|計画|実装)",
+          "(実装|プラン).*?(計画|立て|書)"
+        ]
+      }
+    },
+    "test-driven-development": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "実装して",
+          "コード書",
+          "機能追加",
+          "バグ修正",
+          "TDD",
+          "red green",
+          "red-green-refactor"
+        ],
+        "intentPatterns": [
+          "(実装|コード).*?(して|書|追加)",
+          "バグ.*?(修正|fix|直)"
+        ]
+      }
+    },
+    "verification-before-completion": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "完了しました",
+          "完了です",
+          "終わりました",
+          "fix しました",
+          "全部通",
+          "動きました",
+          "いけました",
+          "verification",
+          "verify"
+        ],
+        "intentPatterns": [
+          "(完了|終わ|fix|動い|通っ).*?(した|です|ました)",
+          "PR.*?(作成|作る|作り)",
+          "commit.*?(する|します|前)"
+        ]
+      }
     }
   }
 }
