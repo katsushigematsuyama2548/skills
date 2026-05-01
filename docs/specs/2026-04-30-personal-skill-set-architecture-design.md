@@ -11,6 +11,7 @@
 - 2026-05-01：Phase 1 Skills 実装結果を反映 — 11.5.2 / 11.5.5 のモデル・実行場所を更新（brainstorming/writing-plans を opus、TDD を sonnet/flexible、verification を flexible）、5.1 priority サンプルを high に統一
 - 2026-05-01：Phase 2 Skills 実装結果を反映 — 11.5.7 の parallelization フィールドに `flexible` 値を追加（subagent-driven-development の依存解析駆動な切替に対応）
 - 2026-05-01：Phase 3 進化メカニズム実装結果を反映 — 5.5 から `skill_call` イベントを削除（hook 仕様上、呼出元スキル名が取得不能のため）、`tool_use`（Read 以外）の記録対象を追加
+- 2026-05-01：Phase 4 仕上げを反映 — 5.1 に priority レベル使い分け表追加（critical = verification/TDD、high = 主要、medium = 補助）、10.4 に references/ 規約追加、caveman 完成で 14 スキル全実装
 - 2026-05-01：リポジトリ構造を `.claude/` 配下集約に修正（Section 9）
 
 ---
@@ -238,6 +239,19 @@ code-review → 変更ファイル + 規約全体（heavy） → レビュー
 ```
 
 **重要**：knowledge / decisions のセクションは持たない。スキルのみ。
+
+#### priority レベルの使い分け
+
+| priority | 意味 | 該当スキル |
+|---|---|---|
+| `critical` | HARD-GATE 強制ゲートを持つ手続きで、スキップさせない | verification-before-completion / test-driven-development |
+| `high` | ユーザープロンプトに直接マッチする主要スキル | system-design / brainstorming / writing-plans / code-review / systematic-debugging / subagent-driven-development / retro / writing-skills / caveman |
+| `medium` | 補助・低頻度・他スキルから内部呼出 | wire-context / gc / investigate-context |
+| なし | （未使用、将来用）| - |
+
+**運用ルール**：
+- 新規スキル追加時はまず `high` で開始し、retro / wire-context / gc の判断で再分類
+- `critical` への昇格は ADR 候補（実害が出た loophole への対抗）
 
 ### 5.2 UserPromptSubmit hook の動作
 
@@ -612,6 +626,33 @@ description: |
 
 - プロジェクト：`docs/adr/0001-event-sourced-orders.md`（連番）
 - 個人：`~/.claude/decisions/2026-04-30-skill-set-architecture.md`（日付）
+
+### 10.4 references/ 規約（補助ドキュメントの置き場）
+
+スキルが参照する補助ドキュメント（cookbook / cheatsheet / 規約サンプル / 検出パターン集など）は、各スキルディレクトリ直下の `references/` に置く。
+
+```
+.claude/skills/<skill-name>/
+├── SKILL.md
+├── references/                    # Lazy: 必要なスキルだけ作る
+│   ├── <topic>.md                 # 単体ドキュメント
+│   └── ...
+└── scripts/                       # 決定論的処理（既存規約）
+```
+
+**規約**：
+- **Lazy creation**：必要になるまで作らない。空ディレクトリで pre-create しない
+- **SKILL.md からの参照**：`see references/<topic>.md` の形でリンク。SKILL.md 本文を膨らませず progressive disclosure
+- **PJ knowledge との境界**：`<project>/.claude/knowledge/` は **プロジェクト固有のドメイン知識**（API 仕様 / ビジネスルール）。`references/` は **スキルの汎用知識**（cookbook / cheatsheet）で全 PJ で共有
+- **配置候補**（Phase 4 時点の想定）：
+  - `code-review/references/` — 規約準拠チェックの観点リスト、よくある違反パターン
+  - `systematic-debugging/references/` — 仮説立案テンプレ、検証コードのスニペット
+  - `system-design/references/` — Out of Scope のチェック項目集
+  - `writing-skills/references/` — 圧力シナリオの典型例
+- **gc 連携**：`tool_use:Read` で 90 日参照されない references/ ファイルは gc が削除提案
+- **wire-context 連携**：references/ 内のリンク切れも Sub D で監査対象
+
+新規 PJ には `templates/` から雛形展開しない（references/ はスキル個別の知識なのでプロジェクト雛形に含めない）。
 
 ---
 

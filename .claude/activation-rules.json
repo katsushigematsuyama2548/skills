@@ -84,7 +84,7 @@
       }
     },
     "test-driven-development": {
-      "priority": "high",
+      "priority": "critical",
       "triggers": {
         "keywords": [
           "実装して",
@@ -102,7 +102,7 @@
       }
     },
     "verification-before-completion": {
-      "priority": "high",
+      "priority": "critical",
       "triggers": {
         "keywords": [
           "完了しました",
@@ -230,6 +230,26 @@
         "intentPatterns": [
           "(陳腐化|未使用|使ってない).*?(検出|削除|整理|クリーン)",
           "(クリーンアップ|cleanup|月次).*?(skill|knowledge|スキル)"
+        ]
+      }
+    },
+    "caveman": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "caveman",
+          "caveman で",
+          "caveman mode",
+          "talk like caveman",
+          "less tokens",
+          "be brief",
+          "短く",
+          "token 節約",
+          "圧縮して"
+        ],
+        "intentPatterns": [
+          "(短く|圧縮|簡潔).*?(返|応答|喋|話)",
+          "(token|トークン).*?(節約|減ら|削)"
         ]
       }
     }
