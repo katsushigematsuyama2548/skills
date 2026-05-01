@@ -73,3 +73,22 @@ for required in ["writing-skills", "investigate-context"]:
     assert "keywords" in triggers, f"{required} missing keywords"
 print("PASS: activation-rules.json schema valid")
 PYEOF
+
+HOOK="$REPO_DIR/.claude/hooks/session-start.sh"
+if [ ! -x "$HOOK" ]; then
+    echo "FAIL: session-start.sh missing or not executable"
+    exit 1
+fi
+
+# Run hook from a temp dir; should output skill list section
+TMP=$(mktemp -d)
+cd "$TMP"
+OUTPUT=$(bash "$HOOK" 2>&1)
+cd - > /dev/null
+rm -rf "$TMP"
+
+if ! echo "$OUTPUT" | grep -q "SESSION CONTEXT"; then
+    echo "FAIL: session-start.sh did not output SESSION CONTEXT"
+    exit 1
+fi
+echo "PASS: session-start.sh outputs valid context"
