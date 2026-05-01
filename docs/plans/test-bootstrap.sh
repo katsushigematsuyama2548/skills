@@ -181,3 +181,45 @@ if [ "$WC" -gt 1500 ]; then
     exit 1
 fi
 echo "PASS: writing-skills/SKILL.md valid ($WC words)"
+
+SKILL="$REPO_DIR/.claude/skills/investigate-context/SKILL.md"
+if [ ! -f "$SKILL" ]; then
+    echo "FAIL: investigate-context/SKILL.md missing"
+    exit 1
+fi
+
+required_frontmatter=(
+    "^name: investigate-context"
+    "^execution: subagent"
+    "^model: haiku"
+)
+for pat in "${required_frontmatter[@]}"; do
+    if ! grep -qE "$pat" "$SKILL"; then
+        echo "FAIL: investigate-context missing frontmatter '$pat'"
+        exit 1
+    fi
+done
+
+required_body=(
+    "depth"
+    "heavy"
+    "medium"
+    "light"
+    "Lazy"
+    "CLAUDE.md"
+    "docs/adr"
+    "knowledge"
+)
+for kw in "${required_body[@]}"; do
+    if ! grep -q "$kw" "$SKILL"; then
+        echo "FAIL: investigate-context missing '$kw'"
+        exit 1
+    fi
+done
+
+WC=$(wc -w < "$SKILL")
+if [ "$WC" -gt 1500 ]; then
+    echo "FAIL: investigate-context/SKILL.md too long: $WC words"
+    exit 1
+fi
+echo "PASS: investigate-context/SKILL.md valid ($WC words)"
