@@ -38,3 +38,19 @@ if ! grep -q "investigate-context" "$REPO_DIR/README.md"; then
 fi
 
 echo "PASS: README.md OK"
+
+required_keywords=(
+    "Iron Law"
+    "CSO"
+    "Token 上限"
+    "TRIGGER when"
+    "execution:"
+    "parallelization:"
+)
+for kw in "${required_keywords[@]}"; do
+    if ! grep -q "$kw" "$REPO_DIR/CLAUDE.md"; then
+        echo "FAIL: CLAUDE.md must mention '$kw'"
+        exit 1
+    fi
+done
+echo "PASS: CLAUDE.md contains skill development conventions"
