@@ -8,6 +8,7 @@
 - 2026-04-30：初版
 - 2026-05-01：使用ログ駆動の gc 設計（5.5）、サブエージェント全体戦略（11.5）追加
 - 2026-05-01：並列実行戦略（11.5.8）追加、Sectioning/Voting パターン明記
+- 2026-05-01：Phase 1 Skills 実装結果を反映 — 11.5.2 / 11.5.5 のモデル・実行場所を更新（brainstorming/writing-plans を opus、TDD を sonnet/flexible、verification を flexible）、5.1 priority サンプルを high に統一
 - 2026-05-01：リポジトリ構造を `.claude/` 配下集約に修正（Section 9）
 
 ---
@@ -210,7 +211,7 @@ code-review → 変更ファイル + 規約全体（heavy） → レビュー
   "version": "1.0",
   "skills": {
     "system-design": {
-      "priority": "critical",
+      "priority": "high",
       "triggers": {
         "keywords": ["プロジェクト構想", "PRD", "全体設計", "アーキテクチャ"],
         "intentPatterns": [
@@ -220,7 +221,7 @@ code-review → 変更ファイル + 規約全体（heavy） → レビュー
       }
     },
     "brainstorming": {
-      "priority": "critical",
+      "priority": "high",
       "triggers": {
         "keywords": ["新機能", "設計", "ブレスト", "feature"],
         "intentPatterns": [
@@ -660,12 +661,12 @@ superpowers のサブエージェントパターンを参考に、14 スキル�
 
 | スキル | 実行場所 | 理由 | 推奨モデル |
 |---|---|---|---|
-| `system-design` | メイン（heavy 時はサブ並列）| ユーザーとの濃密対話 + 視点別並列検討 | sonnet/opus |
-| `brainstorming` | メイン | ユーザーとの濃密対話 | sonnet |
-| `writing-plans` | メイン（大型のみサブ） | 通常は対話、大型は独立 context | sonnet |
-| `test-driven-development` | サブ（per task） | 独立 context・タスク隔離 | haiku |
+| `system-design` | メイン（heavy 時はサブ並列）| ユーザーとの濃密対話 + 視点別並列検討 | opus |
+| `brainstorming` | メイン | ユーザーとの濃密対話・7 軸質問の網羅性が要る | opus |
+| `writing-plans` | メイン（大型のみサブ） | 構造化と抜け漏れ検出を重視 | opus |
+| `test-driven-development` | flexible（メインからも sub-driven 各サブからも呼ばれる） | 実装フェーズの汎用ゲート | sonnet |
 | `systematic-debugging` | **サブ並列（仮説別）** | A/B/C を並列検証で時間短縮 | sonnet |
-| `verification-before-completion` | メイン | コマンド実行・出力確認は軽い | sonnet |
+| `verification-before-completion` | flexible（メインの完了直前 / サブからの `[completed]` 受信時） | コマンド実行と一致確認、再利用性重視 | sonnet |
 | `subagent-driven-development` | メイン+サブ | 自身がコントローラー | mixed |
 | `code-review` | **サブ並列（4 観点）** | 独立した目（GateGuard +2.25）+ 多角的視点 | opus |
 | `retro` | メイン | 即時・対話的 | sonnet |
@@ -711,12 +712,13 @@ superpowers のサブエージェントパターンを参考に、14 スキル�
 haiku  : implementer / investigate-context / gc
          （機械的・並列性高・大量処理）
 
-sonnet : brainstorming / writing-plans / debugging / TDD /
-         verification / retro / caveman / wire-context
+sonnet : debugging / TDD / verification / retro /
+         caveman / wire-context
          （日常的な開発タスク）
 
-opus   : code-review / system-design / writing-skills
-         （設計判断・品質審査・アーキテクチャ）
+opus   : code-review / system-design / brainstorming /
+         writing-plans / writing-skills
+         （設計判断・品質審査・アーキテクチャ・構造化）
 ```
 
 各スキルの SKILL.md frontmatter で `model: <alias>` を指定。

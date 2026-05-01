@@ -36,8 +36,8 @@ placeholder は「考えていない」のサイン。考えていない plan �
 ```markdown
 # <タイトル> Implementation Plan
 
-> REQUIRED SUB-SKILL: superpowers:test-driven-development（実装フェーズで必須）
-> REQUIRED SUB-SKILL: superpowers:verification-before-completion（完了主張の前に必須）
+> REQUIRED SUB-SKILL: test-driven-development（実装フェーズで必須）
+> REQUIRED SUB-SKILL: verification-before-completion（完了主張の前に必須）
 
 **Goal:** <1 文>
 **Architecture:** <2-3 文>
@@ -113,4 +113,4 @@ plan 完成時に順に実行：
 
 - 呼ぶ：`investigate-context`（spec 周辺の context 収集 / Lazy: 不在を flag しない）
 - 前段：`brainstorming` / `system-design`（spec doc 作成元）
-- 後段：`superpowers:test-driven-development` / `superpowers:verification-before-completion`（plan 内で REQUIRED 宣言）
+- 後段：`test-driven-development` / `verification-before-completion`（plan 内で REQUIRED 宣言）

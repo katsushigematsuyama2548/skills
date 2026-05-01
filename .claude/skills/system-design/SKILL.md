@@ -51,7 +51,7 @@ parallelization: sectioning
 - 残った未決のみ **1 つずつ** 質問する（並行質問禁止）
 - 各質問に **推奨答** を添える（「私はこう考えるべきだと思う、根拠は X」）
 - 決定木を順序付けてトレース（依存決定が先）
-- ユーザーが load-bearing reason（なぜそれを選ぶか）を答えなければ、`docs/adr/NNNN-slug.md` に「Considered / Rejected / Real trade-off」を記録するか確認
+- ユーザーが提案を **load-bearing reason 付きで拒否**（=「これは X の理由でやらない」）した場合、`docs/adr/NNNN-slug.md` に「Considered / Rejected / Real trade-off」を記録するか確認する
 
 ### Phase 4: spec doc を書く
 
@@ -100,6 +100,15 @@ parallelization: sectioning
 | "User Stories は実装中に決まる" | 決まらない・既に書いた事を "仕様" にする |
 | "ADR は重いから省略" | Hard to reverse + Real trade-off の 2 条件が立った時点で省略不可 |
 | "推奨答を出すと誘導になる" | 推奨答なしの質問はインタビューに堕ちる |
+
+## コンフリクト検出（既存 ADR との矛盾）
+
+Phase 0 で読んだ `docs/adr/` の決定と、今回の spec の Implementation Decisions / Out of Scope が **矛盾するとき**、暗黙に上書きせず **明示フラグ**：
+
+- 「ADR-NNNN（タイトル）と矛盾します。**新 ADR で上書き**するか、**この決定を撤回**するか確認させてください」
+- ユーザー判断後、上書きなら新 ADR を作る、撤回なら spec を修正
+
+矛盾を黙って通すのは禁止（後続スキルが古い ADR を信じて壊す）。
 
 ## Lazy Creation 哲学
 
