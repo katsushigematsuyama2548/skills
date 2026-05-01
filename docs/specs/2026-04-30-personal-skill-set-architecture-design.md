@@ -9,6 +9,7 @@
 - 2026-05-01：使用ログ駆動の gc 設計（5.5）、サブエージェント全体戦略（11.5）追加
 - 2026-05-01：並列実行戦略（11.5.8）追加、Sectioning/Voting パターン明記
 - 2026-05-01：Phase 1 Skills 実装結果を反映 — 11.5.2 / 11.5.5 のモデル・実行場所を更新（brainstorming/writing-plans を opus、TDD を sonnet/flexible、verification を flexible）、5.1 priority サンプルを high に統一
+- 2026-05-01：Phase 2 Skills 実装結果を反映 — 11.5.7 の parallelization フィールドに `flexible` 値を追加（subagent-driven-development の依存解析駆動な切替に対応）
 - 2026-05-01：リポジトリ構造を `.claude/` 配下集約に修正（Section 9）
 
 ---
@@ -781,6 +782,7 @@ parallelization: sectioning  # heavy mode 時にソース別並列
 - `none` : 並列しない（デフォルト）
 - `sectioning` : 独立サブタスクを並列実行→統合
 - `voting` : 同タスクを複数回実行→合意形成
+- `flexible` : スキル内のロジックで判断（依存解析の結果やユーザー承認に応じて none / sectioning を切替）
 
 ---
 

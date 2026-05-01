@@ -121,6 +121,63 @@
           "commit.*?(する|します|前)"
         ]
       }
+    },
+    "code-review": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "レビューして",
+          "コードレビュー",
+          "review please",
+          "diff をチェック",
+          "マージ前確認",
+          "PR 作成直前",
+          "code review",
+          "self-review"
+        ],
+        "intentPatterns": [
+          "(コード|diff|PR|変更).*?(レビュー|チェック|確認)",
+          "(マージ|merge).*?前.*?(確認|チェック)"
+        ]
+      }
+    },
+    "systematic-debugging": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "バグが出",
+          "動かない",
+          "壊れた",
+          "失敗してる",
+          "予期しない挙動",
+          "test が落ち",
+          "regression",
+          "diagnose",
+          "debug"
+        ],
+        "intentPatterns": [
+          "(バグ|bug|不具合|エラー).*?(出|発生|起き|起こ)",
+          "(テスト|test).*?(落ち|失敗|fail)",
+          "(予期しない|想定外).*?(挙動|動作|エラー)"
+        ]
+      }
+    },
+    "subagent-driven-development": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "plan を実行",
+          "plan で実装",
+          "タスクを分配",
+          "plan を流",
+          "subagent driven",
+          "プラン実行"
+        ],
+        "intentPatterns": [
+          "(plan|プラン).*?(実行|流|分配|展開)",
+          "タスク.*?(分配|分け|並列|割り当て)"
+        ]
+      }
     }
   }
 }

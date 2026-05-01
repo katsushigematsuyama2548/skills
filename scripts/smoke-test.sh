@@ -13,6 +13,9 @@ required_dirs=(
     "$REPO_DIR/.claude/skills/writing-plans"
     "$REPO_DIR/.claude/skills/test-driven-development"
     "$REPO_DIR/.claude/skills/verification-before-completion"
+    "$REPO_DIR/.claude/skills/code-review"
+    "$REPO_DIR/.claude/skills/systematic-debugging"
+    "$REPO_DIR/.claude/skills/subagent-driven-development"
     "$REPO_DIR/.claude/hooks"
     "$REPO_DIR/scripts"
     "$REPO_DIR/templates"
@@ -84,6 +87,9 @@ required_skills = [
     "writing-plans",
     "test-driven-development",
     "verification-before-completion",
+    "code-review",
+    "systematic-debugging",
+    "subagent-driven-development",
 ]
 for required in required_skills:
     assert required in rules["skills"], f"{required} not in skills"
@@ -297,6 +303,9 @@ check_skill "brainstorming" "HARD-GATE" "writing-plans" "言い訳"
 check_skill "writing-plans" "Placeholder" "言い訳"
 check_skill "test-driven-development" "Iron Law" "RED" "GREEN" "言い訳"
 check_skill "verification-before-completion" "Iron Law" "IDENTIFY" "RUN" "READ" "VERIFY" "言い訳"
+check_skill "code-review" "HARD-GATE" "sectioning" "Critical" "Important" "Minor" "言い訳"
+check_skill "systematic-debugging" "Iron Law" "Reproduce" "Hypothes" "Verdict" "言い訳"
+check_skill "subagent-driven-development" "HARD-GATE" "Agent Delegation" "checkpoint" "言い訳"
 
 required_templates=(
     "$REPO_DIR/templates/CLAUDE.md.template"
