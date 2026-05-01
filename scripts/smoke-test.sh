@@ -16,6 +16,9 @@ required_dirs=(
     "$REPO_DIR/.claude/skills/code-review"
     "$REPO_DIR/.claude/skills/systematic-debugging"
     "$REPO_DIR/.claude/skills/subagent-driven-development"
+    "$REPO_DIR/.claude/skills/retro"
+    "$REPO_DIR/.claude/skills/wire-context"
+    "$REPO_DIR/.claude/skills/gc"
     "$REPO_DIR/.claude/hooks"
     "$REPO_DIR/scripts"
     "$REPO_DIR/templates"
@@ -90,6 +93,9 @@ required_skills = [
     "code-review",
     "systematic-debugging",
     "subagent-driven-development",
+    "retro",
+    "wire-context",
+    "gc",
 ]
 for required in required_skills:
     assert required in rules["skills"], f"{required} not in skills"
@@ -306,6 +312,46 @@ check_skill "verification-before-completion" "Iron Law" "IDENTIFY" "RUN" "READ" 
 check_skill "code-review" "HARD-GATE" "sectioning" "Critical" "Important" "Minor" "言い訳"
 check_skill "systematic-debugging" "Iron Law" "Reproduce" "Hypothes" "Verdict" "言い訳"
 check_skill "subagent-driven-development" "HARD-GATE" "Agent Delegation" "checkpoint" "言い訳"
+check_skill "retro" "HARD-GATE" "writing-skills" "ADR" "言い訳"
+check_skill "wire-context" "HARD-GATE" "sectioning" "ADR" "activation-rules" "言い訳"
+check_skill "gc" "HARD-GATE" "usage.jsonl" "PR" "陳腐" "言い訳"
+
+PRE_HOOK="$REPO_DIR/.claude/hooks/pre-tool-use.sh"
+POST_HOOK="$REPO_DIR/.claude/hooks/post-tool-use.sh"
+for h in "$PRE_HOOK" "$POST_HOOK"; do
+    if [ ! -x "$h" ]; then
+        echo "FAIL: $h missing or not executable"
+        exit 1
+    fi
+done
+
+TMP_LOG=$(mktemp)
+HOME_BACKUP="$HOME"
+export HOME=$(mktemp -d)
+mkdir -p "$HOME/.claude"
+
+echo '{"tool_name":"Skill","tool_input":{"skill":"brainstorming"}}' | bash "$PRE_HOOK"
+echo '{"tool_name":"Read","tool_input":{"file_path":"/tmp/foo.md"}}' | bash "$PRE_HOOK"
+echo '{"tool_name":"Bash","tool_input":{"command":"ls"}}' | bash "$PRE_HOOK"
+echo '{"tool_name":"Read","tool_input":{"file_path":"/tmp/foo.md"}}' | bash "$POST_HOOK"
+
+LOG="$HOME/.claude/usage.jsonl"
+if [ ! -f "$LOG" ]; then
+    rm -rf "$HOME"
+    export HOME="$HOME_BACKUP"
+    echo "FAIL: usage.jsonl was not created"
+    exit 1
+fi
+
+LINES=$(wc -l < "$LOG")
+rm -rf "$HOME"
+export HOME="$HOME_BACKUP"
+
+if [ "$LINES" -ne 3 ]; then
+    echo "FAIL: expected 3 log entries, got $LINES"
+    exit 1
+fi
+echo "PASS: usage.jsonl hooks log correctly (3 entries)"
 
 required_templates=(
     "$REPO_DIR/templates/CLAUDE.md.template"

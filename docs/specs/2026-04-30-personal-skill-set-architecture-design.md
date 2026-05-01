@@ -10,6 +10,7 @@
 - 2026-05-01：並列実行戦略（11.5.8）追加、Sectioning/Voting パターン明記
 - 2026-05-01：Phase 1 Skills 実装結果を反映 — 11.5.2 / 11.5.5 のモデル・実行場所を更新（brainstorming/writing-plans を opus、TDD を sonnet/flexible、verification を flexible）、5.1 priority サンプルを high に統一
 - 2026-05-01：Phase 2 Skills 実装結果を反映 — 11.5.7 の parallelization フィールドに `flexible` 値を追加（subagent-driven-development の依存解析駆動な切替に対応）
+- 2026-05-01：Phase 3 進化メカニズム実装結果を反映 — 5.5 から `skill_call` イベントを削除（hook 仕様上、呼出元スキル名が取得不能のため）、`tool_use`（Read 以外）の記録対象を追加
 - 2026-05-01：リポジトリ構造を `.claude/` 配下集約に修正（Section 9）
 
 ---
@@ -306,7 +307,9 @@ gc が読み込んで陳腐化検出
 | Skill 読み込み | スキル名・タイムスタンプ |
 | Read ツール使用 | ファイルパス・タイムスタンプ |
 | ADR / knowledge ファイル参照 | パス・タイムスタンプ |
-| スキル間呼び出し | 呼び出し元・呼び出し先・タイムスタンプ |
+| その他のツール使用（Read 以外）| ツール名・タイムスタンプ |
+
+スキル間呼び出し（`from` → `to`）は Claude Code の hook 仕様上、呼出元スキル名が hook input に含まれないため記録不可。`gc` は `skill_load` の有無のみで「使った／使ってない」を判定する。呼出ネットワーク可視化が必要になったら別レイヤ（各スキル本文に jsonl 書き込み指示を入れる等）で後付けする方針。
 
 #### gc の検出パターン
 
@@ -323,10 +326,10 @@ gc が読み込んで陳腐化検出
 ```jsonl
 {"type":"skill_load","name":"brainstorming","ts":"2026-04-30T10:23:15Z"}
 {"type":"tool_use","name":"Read","path":".claude/knowledge/i18n.md","ts":"2026-04-30T10:24:02Z"}
-{"type":"skill_call","from":"brainstorming","to":"investigate-context","ts":"2026-04-30T10:24:30Z"}
+{"type":"tool_use","name":"Bash","ts":"2026-04-30T10:24:30Z"}
 ```
 
-→ `gc` がこの JSONL を集計し、最終アクセス日・呼出頻度・参照ネットワークを可視化。
+→ `gc` がこの JSONL を集計し、最終アクセス日・呼出頻度を可視化。参照ネットワーク（呼出元 → 呼出先）は hook 仕様上記録不可なので集計対象外。
 
 ---
 

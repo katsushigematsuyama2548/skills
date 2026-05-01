@@ -178,6 +178,60 @@
           "タスク.*?(分配|分け|並列|割り当て)"
         ]
       }
+    },
+    "retro": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "毎回失敗",
+          "毎回手作業",
+          "retro",
+          "振り返ろう",
+          "気づきあった",
+          "こうすればよかった",
+          "同じ間違い",
+          "また同じ"
+        ],
+        "intentPatterns": [
+          "(あ|また).*?(毎回|いつも).*?(失敗|間違|手作業)",
+          "(振り返|retro|レトロ)"
+        ]
+      }
+    },
+    "wire-context": {
+      "priority": "medium",
+      "triggers": {
+        "keywords": [
+          "リンク整合性",
+          "context 同期",
+          "wire-context",
+          "wire context",
+          "ADR と CLAUDE.md",
+          "trigger と description",
+          "整合性監査"
+        ],
+        "intentPatterns": [
+          "(リンク|参照).*?(整合性|監査|チェック)",
+          "(ADR|CLAUDE\\.md|trigger|description).*?(ずれ|drift|同期)"
+        ]
+      }
+    },
+    "gc": {
+      "priority": "medium",
+      "triggers": {
+        "keywords": [
+          "陳腐化検出",
+          "使ってないスキル",
+          "knowledge 整理",
+          "月次クリーンアップ",
+          "gc を走らせ",
+          "gc 走らせ"
+        ],
+        "intentPatterns": [
+          "(陳腐化|未使用|使ってない).*?(検出|削除|整理|クリーン)",
+          "(クリーンアップ|cleanup|月次).*?(skill|knowledge|スキル)"
+        ]
+      }
     }
   }
 }

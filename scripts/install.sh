@@ -45,7 +45,6 @@ if [ -d "$SOURCE_DIR/hooks" ]; then
         fi
         rm -f "$target"
         ln -s "$hook_file" "$target"
-        chmod +x "$hook_file"
         echo "✓ Linked hook: $hook_name"
     done
 fi
@@ -92,12 +91,18 @@ def add_hook(event_name, command):
 
 ss_cmd = f"bash {home}/.claude/hooks/session-start.sh"
 ups_cmd = f"bash {home}/.claude/hooks/user-prompt-submit.sh"
+pre_cmd = f"bash {home}/.claude/hooks/pre-tool-use.sh"
+post_cmd = f"bash {home}/.claude/hooks/post-tool-use.sh"
 
 added = []
 if add_hook("SessionStart", ss_cmd):
     added.append("SessionStart")
 if add_hook("UserPromptSubmit", ups_cmd):
     added.append("UserPromptSubmit")
+if add_hook("PreToolUse", pre_cmd):
+    added.append("PreToolUse")
+if add_hook("PostToolUse", post_cmd):
+    added.append("PostToolUse")
 
 settings_path.write_text(json.dumps(settings, indent=2, ensure_ascii=False))
 
