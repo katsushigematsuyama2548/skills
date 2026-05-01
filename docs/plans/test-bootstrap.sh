@@ -92,3 +92,27 @@ if ! echo "$OUTPUT" | grep -q "SESSION CONTEXT"; then
     exit 1
 fi
 echo "PASS: session-start.sh outputs valid context"
+
+HOOK="$REPO_DIR/.claude/hooks/user-prompt-submit.sh"
+if [ ! -x "$HOOK" ]; then
+    echo "FAIL: user-prompt-submit.sh missing or not executable"
+    exit 1
+fi
+
+# Test with a prompt that should match writing-skills
+TEST_INPUT='{"prompt": "新しいスキルを作りたい"}'
+OUTPUT=$(echo "$TEST_INPUT" | bash "$HOOK" 2>&1 || true)
+if ! echo "$OUTPUT" | grep -q "writing-skills"; then
+    echo "FAIL: user-prompt-submit.sh did not match writing-skills for 'スキル作'"
+    echo "Output was: $OUTPUT"
+    exit 1
+fi
+
+# Test with a prompt that should NOT match anything
+TEST_INPUT='{"prompt": "今日の天気は？"}'
+OUTPUT=$(echo "$TEST_INPUT" | bash "$HOOK" 2>&1 || true)
+if echo "$OUTPUT" | grep -q "ACTIVATION"; then
+    echo "FAIL: user-prompt-submit.sh wrongly matched on irrelevant prompt"
+    exit 1
+fi
+echo "PASS: user-prompt-submit.sh matches correctly"
