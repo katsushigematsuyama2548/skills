@@ -116,3 +116,26 @@ if echo "$OUTPUT" | grep -q "ACTIVATION"; then
     exit 1
 fi
 echo "PASS: user-prompt-submit.sh matches correctly"
+
+INSTALL="$REPO_DIR/scripts/install.sh"
+if [ ! -x "$INSTALL" ]; then
+    echo "FAIL: install.sh missing or not executable"
+    exit 1
+fi
+
+# Verify install.sh contains key operations
+required_in_install=(
+    "ln -s"
+    ".claude"
+    "skills"
+    "hooks"
+    "activation-rules.json"
+    "settings.json"
+)
+for kw in "${required_in_install[@]}"; do
+    if ! grep -q "$kw" "$INSTALL"; then
+        echo "FAIL: install.sh must reference '$kw'"
+        exit 1
+    fi
+done
+echo "PASS: install.sh contains required operations"
