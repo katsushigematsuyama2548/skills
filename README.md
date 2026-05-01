@@ -26,6 +26,9 @@ bash scripts/install.sh
 | `writing-plans` | spec doc → 実装計画。No Placeholders + Bite-Sized step |
 | `test-driven-development` | RED-GREEN-REFACTOR Iron Law、Vertical slices |
 | `verification-before-completion` | 完了 claim 前の Gate Function 5 ステップ強制 |
+| `code-review` | unified review（4 観点 sectioning：規約 / バグ / 簡素化 / アーキ） |
+| `systematic-debugging` | 3 仮説の sectioning 並列検証で根本原因を特定 |
+| `subagent-driven-development` | plan をタスクごとにサブ分配する orchestrator |
 
 ## Templates
 
@@ -40,6 +43,6 @@ bash scripts/install.sh
 
 - ✅ Phase 1 Bootstrap：基盤 + writing-skills + investigate-context + 自動活性化インフラ
 - ✅ Phase 1 Skills：system-design / brainstorming / writing-plans / TDD / verification + templates
-- ⬜ Phase 2: 品質スキル（code-review / debugging / subagent-driven-development）
+- ✅ Phase 2 品質スキル：code-review / systematic-debugging / subagent-driven-development
 - ⬜ Phase 3: 進化メカニズム（retro / wire-context / gc）
 - ⬜ Phase 4: 仕上げ（caveman / チューニング）
