@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "skills": {
+    "writing-skills": {
+      "priority": "high",
+      "triggers": {
+        "keywords": [
+          "スキル作成",
+          "スキル改善",
+          "スキルを書",
+          "SKILL.md",
+          "writing skill",
+          "create skill",
+          "edit skill"
+        ],
+        "intentPatterns": [
+          "(新しい|新規).*?スキル.*?(作|書|追加)",
+          "(既存の?)?スキル.*?(改善|修正|直)"
+        ]
+      }
+    },
+    "investigate-context": {
+      "priority": "medium",
+      "triggers": {
+        "keywords": [
+          "context が必要",
+          "コンテキスト収集",
+          "investigate context"
+        ],
+        "intentPatterns": []
+      }
+    }
+  }
+}

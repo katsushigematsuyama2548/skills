@@ -54,3 +54,22 @@ for kw in "${required_keywords[@]}"; do
     fi
 done
 echo "PASS: CLAUDE.md contains skill development conventions"
+
+RULES_FILE="$REPO_DIR/.claude/activation-rules.json"
+if [ ! -f "$RULES_FILE" ]; then
+    echo "FAIL: .claude/activation-rules.json missing"
+    exit 1
+fi
+
+python3 <<'PYEOF'
+import json, sys
+with open("/Users/katusigematuyama/Documents/dev/skills/.claude/activation-rules.json") as f:
+    rules = json.load(f)
+assert "version" in rules, "version field missing"
+assert "skills" in rules, "skills field missing"
+for required in ["writing-skills", "investigate-context"]:
+    assert required in rules["skills"], f"{required} not in skills"
+    triggers = rules["skills"][required].get("triggers", {})
+    assert "keywords" in triggers, f"{required} missing keywords"
+print("PASS: activation-rules.json schema valid")
+PYEOF
