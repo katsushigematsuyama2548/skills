@@ -29,6 +29,9 @@ bash scripts/install.sh
 | `code-review` | unified review（4 観点 sectioning：規約 / バグ / 簡素化 / アーキ） |
 | `systematic-debugging` | 3 仮説の sectioning 並列検証で根本原因を特定 |
 | `subagent-driven-development` | plan をタスクごとにサブ分配する orchestrator |
+| `retro` | 気づいた瞬間に呼ぶ即時改善スキル |
+| `wire-context` | リンク整合性監査・修復（4 軸 sectioning） |
+| `gc` | usage.jsonl ベースの陳腐化検出、削除提案 PR |
 
 ## Templates
 
@@ -38,11 +41,12 @@ bash scripts/install.sh
 
 - SessionStart hook: スキル一覧 + 直近 ADR を ambient 注入
 - UserPromptSubmit hook: activation-rules.json でプロンプトをマッチして注入
+- PreToolUse hook: Skill 読み込み・ツール使用を `~/.claude/usage.jsonl` に記録（gc 連携）
+- PostToolUse hook: Read で読んだファイルパスを `~/.claude/usage.jsonl` に記録
 
 ## Phase 計画
 
-- ✅ Phase 1 Bootstrap：基盤 + writing-skills + investigate-context + 自動活性化インフラ
-- ✅ Phase 1 Skills：system-design / brainstorming / writing-plans / TDD / verification + templates
-- ✅ Phase 2 品質スキル：code-review / systematic-debugging / subagent-driven-development
-- ⬜ Phase 3: 進化メカニズム（retro / wire-context / gc）
+- ✅ Phase 1：基盤 + 7 スキル（writing-skills / investigate-context / system-design / brainstorming / writing-plans / TDD / verification）+ templates + 自動活性化インフラ
+- ✅ Phase 2：品質 3 スキル（code-review / systematic-debugging / subagent-driven-development）
+- ✅ Phase 3：進化 3 スキル（retro / wire-context / gc）+ usage.jsonl hooks (PreToolUse / PostToolUse)
 - ⬜ Phase 4: 仕上げ（caveman / チューニング）
