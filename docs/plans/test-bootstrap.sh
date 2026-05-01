@@ -139,3 +139,45 @@ for kw in "${required_in_install[@]}"; do
     fi
 done
 echo "PASS: install.sh contains required operations"
+
+SKILL="$REPO_DIR/.claude/skills/writing-skills/SKILL.md"
+if [ ! -f "$SKILL" ]; then
+    echo "FAIL: writing-skills/SKILL.md missing"
+    exit 1
+fi
+
+required_frontmatter=(
+    "^name: writing-skills"
+    "^description:"
+    "^model:"
+    "^execution:"
+    "^parallelization:"
+)
+for pat in "${required_frontmatter[@]}"; do
+    if ! grep -qE "$pat" "$SKILL"; then
+        echo "FAIL: writing-skills/SKILL.md missing frontmatter '$pat'"
+        exit 1
+    fi
+done
+
+required_body=(
+    "Iron Law"
+    "NO SKILL WITHOUT A FAILING TEST FIRST"
+    "RED-GREEN-REFACTOR"
+    "TRIGGER when"
+    "SKIP"
+    "言い訳"
+)
+for kw in "${required_body[@]}"; do
+    if ! grep -q "$kw" "$SKILL"; then
+        echo "FAIL: writing-skills/SKILL.md missing '$kw'"
+        exit 1
+    fi
+done
+
+WC=$(wc -w < "$SKILL")
+if [ "$WC" -gt 1500 ]; then
+    echo "FAIL: writing-skills/SKILL.md too long: $WC words"
+    exit 1
+fi
+echo "PASS: writing-skills/SKILL.md valid ($WC words)"
