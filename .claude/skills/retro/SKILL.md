@@ -33,9 +33,17 @@ parallelization: none
 - 「複数 PJ に共通する作業習慣・スキル使い方・エディタ操作」→ 個人横断
 - **迷ったらユーザーに聞く**（勝手に決めない）
 
-### Step 3: 反映先候補の特定（Lazy）
+### Step 3: 反映先候補の特定（Lazy + 3 軸）
 
 CONTEXT.md / docs/adr/ / .claude/knowledge/ の有無で判断材料を集める。**不在を flag せず**、無ければ新規作成提案。
+
+**3 軸ルーティング**（spec 7.2）で knowledge 配置先を決める：
+
+| 軸 | 内容 | 反映先 |
+|---|---|---|
+| WHAT | tech-stack / architecture / data-model | `knowledge/architecture.md` 等 |
+| HOW | conventions / patterns / workflows | `knowledge/patterns.md` 等 |
+| WHY | business-rules / constraints / integrations | `knowledge/business-rules.md` 等 |
 
 | 範囲 | 候補先 |
 |---|---|
@@ -61,6 +69,8 @@ CONTEXT.md / docs/adr/ / .claude/knowledge/ の有無で判断材料を集める
 3. Result of a real trade-off（本当の代替案を持って選んだ）
 
 ユーザーが提案を **load-bearing reason** で却下した気づきも ADR 候補（spec 6.4）。単純拒否（「今は要らない」）は ADR にしない。
+
+**Foundational ADR 二重化**（spec 6.6）：常時適用すべき決定（NativeWind 採用 / 認証戦略等）を ADR にしたら、**同時に CLAUDE.md にも要約 1 行を提案**する。wire-context が後で Drift を検出しないように。
 
 ## 合理化封じ Table
 

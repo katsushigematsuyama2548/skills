@@ -69,6 +69,8 @@ parallelization: sectioning
 
 3 段分類 + 不一致 + ADR 矛盾フラグをそのまま出す。「全体的に良いです」等の要約 LGTM は禁止。
 
+ユーザーが指摘を **load-bearing reason で却下**した（「これは X の理由でこのままにする」）場合、「ADR に Considered / Rejected で残しますか？」と提案（spec 6.4）。次回レビューで同じ指摘を繰り返さないため。
+
 ## GateGuard 精神
 
 レビューは書いた当人と **別 context** で実行する（サブは fresh）。「自分が書いたから OK」「動いてるから OK」を構造的に防ぐのが本スキルの存在理由。
