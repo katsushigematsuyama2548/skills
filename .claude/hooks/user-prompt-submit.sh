@@ -5,6 +5,9 @@
 
 set -e
 
+# Hook should never block or error Claude Code; trap any failure to silent exit.
+trap 'exit 0' ERR
+
 INPUT=$(cat)
 
 # Resolve the directory this script lives in, then look for activation-rules.json
@@ -27,7 +30,8 @@ if [ -z "$RULES_FILE" ]; then
 fi
 
 # Match using Python (pass input via env var to avoid stdin/heredoc conflict)
-HOOK_INPUT="$INPUT" RULES_FILE="$RULES_FILE" python3 <<'PYEOF'
+# `|| true` ensures any python error doesn't propagate to Claude Code as hook failure.
+HOOK_INPUT="$INPUT" RULES_FILE="$RULES_FILE" python3 <<'PYEOF' || true
 import json, re, sys, os
 
 input_data = os.environ.get("HOOK_INPUT", "")
