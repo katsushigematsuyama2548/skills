@@ -7,6 +7,7 @@ description: |
 model: haiku
 execution: main
 parallelization: none
+# parallelization: none — 応答スタイル切替は逐次的・分解不能のため並列無関係
 ---
 
 ## HARD-GATE（caveman 中も死守）

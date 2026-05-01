@@ -29,6 +29,8 @@ placeholder は「考えていない」のサイン。考えていない plan �
 
 未確定なら **brainstorming / system-design に差し戻す**。plan で埋めようとしない。
 
+技術選定・構造選定で **ユーザーが load-bearing reason で代替案を却下した時**は「ADR に Considered / Rejected で残しますか？」と提案（spec 6.4）。
+
 ## ワークフロー
 
 ### Phase 1: Plan Header（必須テンプレ）
