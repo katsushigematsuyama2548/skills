@@ -1,7 +1,8 @@
 #!/bin/bash
-# Bootstrap structure test
+# Phase 1 Bootstrap smoke test
+# 構造・規約・インフラの regression test
 set -e
-REPO_DIR="/Users/katusigematuyama/Documents/dev/skills"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 required_dirs=(
     "$REPO_DIR/.claude/skills"
