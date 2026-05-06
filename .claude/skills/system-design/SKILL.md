@@ -3,7 +3,7 @@ name: system-design
 description: |
   PRD レベル（プロジェクト立ち上げ・大規模アーキテクチャ決定）をユーザーと対話しながら設計し、spec doc に落とすスキル。
   TRIGGER when: 「新規プロジェクト立ち上げ」「アーキテクチャを決めたい」「PRD を書きたい」「システム全体を設計したい」と発言があった時
-  SKIP: 1 機能の追加（→ brainstorming）、実装中の判断（→ tdd / verification）、ライブラリ選定だけの局所判断
+  SKIP: 1 機能の追加（→ brainstorming）、実装中の判断（→ test-driven-development / verification-before-completion）、ライブラリ選定だけの局所判断
 model: opus
 execution: main
 parallelization: sectioning

@@ -16,20 +16,27 @@ parallelization: sectioning
 - diff 全文（`git diff <base>..HEAD` ＋ `--name-only`）
 - 規約 context（`investigate-context` を depth=heavy で呼ぶ。`CLAUDE.md` / `docs/adr/` / `.claude/knowledge/` を集約）
 
-両方が揃う前に「LGTM」「問題なさそう」を出したら違反。破棄してやり直す。
+揃わずに開始したら違反、破棄してやり直す。
+
+## 2 つの Mode
+
+- **Diff Review**（標準）: PR / commit → diff 入力
+- **Existing Code Diagnose**: diagnose / simplify / zoom-out 系 → 対象ファイル全文
+
+HARD-GATE と 4 観点 A/B/C/D は両 mode 共通。詳細 `references/modes.md`（spec §3.1 unified）。
 
 ## 起動条件分岐
 
-- 変更が **3 行以下 かつ 1 ファイル**：sectioning を **使わず**メインで直接判定（並列オーバーヘッドが報酬を上回る）
-- それ以外：必ず 4 サブ並列ディスパッチ
+- **3 行以下 かつ 1 ファイル**：メイン直接判定（sectioning なし）
+- それ以外：必ず 4 サブ並列
 
 ## ワークフロー
 
 ### Phase 0: 入力収集（オーケストレーター責務）
 
-1. `git diff --name-only <base>..HEAD` で変更ファイル列挙
-2. 各ファイルの完全 diff を取得（`git diff <base>..HEAD -- <file>`）
-3. `investigate-context` を depth=heavy で呼び、規約 context を curated に取得
+1. mode 判定（Diff Review / Existing Code Diagnose）
+2. 入力収集（diff or 対象ファイル全文）→ **詳細は `references/modes.md`**
+3. `investigate-context` を depth=heavy で呼び、規約 context を取得
 4. 起動条件分岐を判定
 
 ### Phase 1: 4 観点並列ディスパッチ（sectioning）
@@ -77,7 +84,7 @@ parallelization: sectioning
 
 ## Lazy Creation
 
-`CLAUDE.md` / `docs/adr/` / `.claude/knowledge/` が無くても **flag せず**続行。あれば使う、なければそのまま 4 観点を回す。
+規約 context（`CLAUDE.md` / `docs/adr/` / `knowledge/`）の不在は **flag せず**続行。
 
 ## Red Flags（STOP 条件）
 
@@ -87,7 +94,6 @@ parallelization: sectioning
 - 「軽そうだから 4 観点省略」（3 行以下分岐に該当しない限り省略不可）
 - 1 サブの結果だけで報告（統合をサボる）
 - サブにファイル Read を許す（context 汚染）
-- 「LGTM」「問題なし」で締める（Critical/Important/Minor で出さない）
 - ADR と矛盾する結論を黙って通す
 
 ## 合理化封じ Table

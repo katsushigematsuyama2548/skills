@@ -83,4 +83,5 @@ Tests-first だから、**実装前に edge case を発見できる**。実装�
 ## Related Skills
 
 - 呼ばれる側：`writing-plans`（REQUIRED SUB-SKILL として）
+- 呼ぶ：`investigate-context`（既存テストパターン / 命名規約 / 類似 spec を curated 取得したい時に depth=light or medium で）
 - 完了主張前：`verification-before-completion`

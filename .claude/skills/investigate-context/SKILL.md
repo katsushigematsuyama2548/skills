@@ -38,9 +38,10 @@ parallelization: sectioning
 1. `<root>/CLAUDE.md` 全文を読む
 2. `<root>/CONTEXT.md` から topic 関連用語を抽出
 3. `<root>/.claude/knowledge/` から topic 関連ファイルを 2〜3 個 Read
-4. `<root>/docs/adr/` から関連 ADR を 1〜3 個 Read
-5. `<root>/memory/` から関連メモを Read
-6. 統合して返す
+4. `<root>/.claude/skills/` 配下の SKILL.md から topic 関連の trigger / SKIP を確認（PJ 個別スキルの存在把握、spec §2 原則 3）
+5. `<root>/docs/adr/` から関連 ADR を 1〜3 個 Read
+6. `<root>/memory/` から関連メモを Read
+7. 統合して返す
 
 ### depth=heavy（3000-5000 tokens）── 並列実行
 
@@ -48,7 +49,7 @@ parallelization: sectioning
 
 - Sub A: `CLAUDE.md` / `CONTEXT.md` / `README.md` から関連抽出
 - Sub B: `.claude/knowledge/` 全 .md を semantic フィルタで関連抽出
-- Sub C: `docs/adr/` から関連 ADR を選定して読む
+- Sub C: `docs/adr/` + `.claude/skills/` から関連 ADR と PJ 個別スキルを抽出（spec §2 原則 3：PJ に入ったら `.claude/skills` を読む）
 - Sub D: `memory/` + `docs/specs/` から関連メモ・類似 spec を読む
 
 主は 4 結果を統合し curated context として呼び出し元に返す。
