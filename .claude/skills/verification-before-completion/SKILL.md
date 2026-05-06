@@ -88,4 +88,5 @@ subagent / Task / 並列エージェントの "成功しました" レポート�
 
 - ペア：`subagent-driven-development`（subagent の report を受け取った直後に必ず本スキル）
 - ペア：`test-driven-development`（"tests pass" claim の評価基準を共有）
+- 呼ぶ：`investigate-context`（claim の「必要十分条件」を判断する規約 context が不足した時に depth=light で）
 - 起動契機：commit / PR / レポート出力前の最終ゲート
